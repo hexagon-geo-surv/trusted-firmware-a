@@ -89,13 +89,30 @@
 / {
 	cpus {
 		CPU0:cpu@0 {
-			clocks = <&scmi_dvfs 1>;
 			capacity-dmips-mhz = <MID_CAPACITY>;
 		};
 
 		CPU1:cpu@100 {
-			clocks = <&scmi_dvfs 1>;
 			capacity-dmips-mhz = <MID_CAPACITY>;
+		};
+		CPU2:cpu@200 {
+			clocks = <&scmi_dvfs 0>;
+		};
+		CPU3:cpu@300 {
+			clocks = <&scmi_dvfs 0>;
+		};
+		CPU4:cpu@400 {
+			clocks = <&scmi_dvfs 0>;
+		};
+		CPU5:cpu@500 {
+			clocks = <&scmi_dvfs 0>;
+		};
+		CPU6:cpu@600 {
+			clocks = <&scmi_dvfs 1>;
+		};
+
+		CPU7:cpu@700 {
+			clocks = <&scmi_dvfs 1>;
 		};
 	};
 
