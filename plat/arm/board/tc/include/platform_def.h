@@ -328,11 +328,11 @@
  *  0x8_8000_0000  ------------------   DDK_BASE_ADDR
  *                 |                |
  *                 |      DDK       |
- *                 |   (512 MB)     |
- *  0x8_A000_0000  ------------------   FREE_REGION_BASE_ADDR
+ *                 |   (2048 MB)    |
+ *  0x9_0000_0000  ------------------   FREE_REGION_BASE_ADDR
  *                 |                |
  *                 |     Free       |
- *                 |    (13 GB)     |
+ *                 |    (11.5 GB)   |
  *  0xB_E000_0000  ------------------   MTE_BASE_ADDR
  *                 |                |
  *                 |      MTE       |
@@ -354,7 +354,7 @@
 					USERDATA_IMAGE_SIZE + \
 					VENDOR_IMAGE_SIZE)
 #elif defined(TC_TARGET_DISTRO_BUILDROOT)
-#define DDK_IMAGE_SIZE			ULL(0x20000000)		/* 512MB */
+#define DDK_IMAGE_SIZE			ULL(0x80000000)		/* 2048MB */
 #define DRAM_FS_SIZE			(DDK_IMAGE_SIZE)
 #endif
 #else
