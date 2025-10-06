@@ -324,15 +324,20 @@
  *  ********************************************************
  *
  *  Memory Layout "Buildroot In RAM" with MTE carveout
+ *  assumes default TC_WORKLOAD_IMG_SIZE of 4GB
  *
  *  0x8_8000_0000  ------------------   DDK_BASE_ADDR
  *                 |                |
  *                 |      DDK       |
  *                 |   (2048 MB)    |
- *  0x9_0000_0000  ------------------   FREE_REGION_BASE_ADDR
+ *  0x9_0000_0000  ------------------   TC_WORKLOAD_IMG_BASE
+ *                 |                |
+ *                 |   DATA IMAGE   |
+ *                 |     (4 GB)     |
+ *  0xA_0000_0000  ------------------   FREE_REGION_BASE_ADDR
  *                 |                |
  *                 |     Free       |
- *                 |    (11.5 GB)   |
+ *                 |    (7.5 GB)    |
  *  0xB_E000_0000  ------------------   MTE_BASE_ADDR
  *                 |                |
  *                 |      MTE       |
@@ -355,7 +360,8 @@
 					VENDOR_IMAGE_SIZE)
 #elif defined(TC_TARGET_DISTRO_BUILDROOT)
 #define DDK_IMAGE_SIZE			ULL(0x80000000)		/* 2048MB */
-#define DRAM_FS_SIZE			(DDK_IMAGE_SIZE)
+#define DATA_IMAGE_SIZE			ULL(TC_WORKLOAD_IMG_SIZE) /* 4GB */
+#define DRAM_FS_SIZE			(DDK_IMAGE_SIZE + DATA_IMAGE_SIZE)
 #endif
 #else
 #define DRAM_FS_SIZE			ULL(0)
