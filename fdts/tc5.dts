@@ -215,7 +215,7 @@
 
 	/delete-node/ gpu;
 
-	gpu_tc5: gpu@550000000 {
+	gpu: gpu@550000000 {
 		compatible = "arm,mali-midgard";
 		reg = <0x5 0x50000000  0x0 0x580000>;
 		protected-memory-allocator = <&gpu_protected_memory_allocator0>;
