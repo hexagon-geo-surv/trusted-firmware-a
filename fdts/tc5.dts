@@ -221,15 +221,9 @@
 		protected-memory-allocator = <&gpu_protected_memory_allocator0>;
 		interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH 0>;
 		interrupt-names = "IRQAW";
-#if !defined(TC_TARGET_DISTRO_BUILDROOT)
-		iommus = <&smmu_700 0x0>;
-		system-coherency = <0x0>;
-#else
 		system-coherency = <0x1F>;
-#endif
 #if TC_SCMI_PD_CTRL_EN
 		power-domains = <&scmi_devpd GPU_SCMI_PD_IDX>;
-		scmi-perf-domain = <3>;
 #endif /* TC_SCMI_PD_CTRL_EN */
 		clocks = <&gpu_core_clk 0>;
 		clock-names = "shadercores";
