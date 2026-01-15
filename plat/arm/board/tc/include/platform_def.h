@@ -35,6 +35,11 @@
 #include <plat/arm/soc/common/soc_css_def.h>
 #include <plat/common/common_def.h>
 
+#if (TARGET_PLATFORM == 5 && !defined(TARGET_FLAVOUR_FPGA))
+#undef SOC_TRUSTED_NVCTR_BASE
+#define SOC_TRUSTED_NVCTR_BASE		UL(0x600C0000)
+#endif
+
 #define PLAT_ARM_TRUSTED_SRAM_SIZE	0x00080000	/* 512 KB */
 
 #if TRANSFER_LIST
