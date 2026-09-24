@@ -136,6 +136,13 @@ int ddrc_set_regs(const unsigned long clk,
 		  const struct ddr_cfg_regs *regs,
 		  const struct ccsr_ddr *ddr,
 		  int twopass);
+int ddrc_set_regs_start(const unsigned long clk,
+			const struct ddr_cfg_regs *regs,
+			const struct ccsr_ddr *ddr,
+			int twopass);
+int ddrc_set_regs_finish(const unsigned long clk,
+			 const struct ddr_cfg_regs *regs,
+			 const struct ccsr_ddr *ddr);
 int cal_board_params(struct ddr_info *priv,
 		     const struct board_timing *dimm,
 		     int len);

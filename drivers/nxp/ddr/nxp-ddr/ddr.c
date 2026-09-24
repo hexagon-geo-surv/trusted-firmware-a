@@ -900,8 +900,19 @@ static int write_ddrc_regs(struct ddr_info *priv)
 	int i;
 	int ret;
 
+	/* Start all controller before waiting for any */
 	for (i = 0; i < priv->num_ctlrs; i++) {
-		ret = ddrc_set_regs(priv->clk, &priv->ddr_reg, priv->ddr[i], 0);
+		ret = ddrc_set_regs_start(priv->clk, &priv->ddr_reg,
+					  priv->ddr[i], 0);
+		if (ret != 0) {
+			ERROR("Writing DDR register(s) failed\n");
+			return ret;
+		}
+	}
+
+	for (i = 0; i < priv->num_ctlrs; i++) {
+		ret = ddrc_set_regs_finish(priv->clk, &priv->ddr_reg,
+					   priv->ddr[i]);
 		if (ret != 0) {
 			ERROR("Writing DDR register(s) failed\n");
 			return ret;
