@@ -241,6 +241,8 @@ int sdei_event_complete(bool resume, uint64_t pc);
 bool sdei_is_target_pe_masked(uint64_t target_pe);
 int64_t sdei_pe_mask(void);
 void sdei_pe_unmask(void);
+void sdei_pe_deliver_signal(void);
+void sdei_pe_clear_signal(void);
 
 int sdei_intr_handler(uint32_t intr_raw, uint32_t flags, void *handle,
 		void *cookie);

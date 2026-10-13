@@ -54,6 +54,8 @@ typedef struct sdei_cpu_state {
 	unsigned short stack_top; /* Empty ascending */
 	bool pe_masked;
 	bool pending_enables;
+	/* Event 0 signal held until this PE can take it */
+	bool pending_signal;
 } sdei_cpu_state_t;
 
 /* SDEI state for each core in the system */
@@ -136,6 +138,37 @@ void sdei_pe_unmask(void)
 
 	state->pending_enables = false;
 	state->pe_masked = false;
+
+	sdei_pe_deliver_signal();
+}
+
+/*
+ * Raise the event 0 signal held for this PE, once the PE can take it. The SGI
+ * is only raised when the handler is certain to consume it: event 0 has no
+ * bound interrupt, so nothing disables its SGI while the event is disabled.
+ */
+void sdei_pe_deliver_signal(void)
+{
+	sdei_cpu_state_t *state = sdei_get_this_pe_state();
+	sdei_ev_map_t *map;
+
+	if (!state->pending_signal || state->pe_masked)
+		return;
+
+	map = find_event_map(SDEI_EVENT_0);
+	assert(map != NULL);
+
+	if (!GET_EV_STATE(get_event_entry(map), ENABLED))
+		return;
+
+	state->pending_signal = false;
+	plat_ic_raise_el3_sgi((int) map->intr, read_mpidr_el1());
+}
+
+/* Drop the event 0 signal held for this PE */
+void sdei_pe_clear_signal(void)
+{
+	sdei_get_this_pe_state()->pending_signal = false;
 }
 
 /* Push a dispatch context to the dispatch stack */
@@ -331,9 +364,20 @@ static void handle_masked_trigger(sdei_ev_map_t *map, sdei_entry_t *se,
 	uint64_t my_mpidr __unused = (read_mpidr_el1() & MPIDR_AFFINITY_MASK);
 	bool disable = false;
 
-	/* Nothing to do for event 0 */
-	if (map->ev_num == SDEI_EVENT_0)
+	/*
+	 * Event 0 must stay pending until the PE unmasks, like any private
+	 * event. The other private events get there by disabling the
+	 * interrupt and setting it pending again, and neither works for an
+	 * SGI everywhere: GICv2 cannot set an SGI pending through
+	 * GICD_ISPENDR, and GICv3 leaves it to the implementation whether an
+	 * SGI can be disabled. So hold the signal here and raise the SGI again
+	 * from sdei_pe_deliver_signal().
+	 */
+	if (map->ev_num == SDEI_EVENT_0) {
+		state->pending_signal = true;
+		plat_ic_end_of_interrupt(intr_raw);
 		return;
+	}
 
 	/*
 	 * For a private event, or for a shared event specifically routed to
@@ -468,10 +512,16 @@ int sdei_intr_handler(uint32_t intr_raw, uint32_t flags, void *handle,
 
 		/*
 		 * If the event is registered, leave the interrupt pending so
-		 * that it's delivered when the event is enabled.
+		 * that it's delivered when the event is enabled. The SGI of
+		 * event 0 is still enabled and would be taken again at once,
+		 * so its signal is held in software instead.
 		 */
-		if (GET_EV_STATE(se, REGISTERED))
-			plat_ic_set_interrupt_pending(map->intr);
+		if (GET_EV_STATE(se, REGISTERED)) {
+			if (map->ev_num == SDEI_EVENT_0)
+				state->pending_signal = true;
+			else
+				plat_ic_set_interrupt_pending(map->intr);
+		}
 
 		/*
 		 * The interrupt was disabled or unregistered after the handler
