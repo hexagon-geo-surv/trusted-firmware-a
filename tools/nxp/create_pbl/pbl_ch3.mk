@@ -23,6 +23,16 @@ bl2_loc=$(shell echo $$(( $(BL2_SRC_OFFSET) / 1024 )))
 # emission.
 CREATE_PBL_XIP_FLAG := $(if $(filter 1,$(BL2_IN_XIP_MEM)),-x,)
 
+ifeq ($(BL2_IN_XIP_MEM)-$(BOOT_MODE),1-flexspi_nor)
+ifeq ($(NXP_FLEXSPI_FLASH_ADDR),)
+$(error BL2_IN_XIP_MEM=1 needs NXP_FLEXSPI_FLASH_ADDR, the base of FlexSPI window, see SoC's soc.def)
+endif
+BL2_XIP_BASE	:= $(shell printf '%X' $$(( $(NXP_FLEXSPI_FLASH_ADDR) + $(BL2_SRC_OFFSET) )))
+BL2_HDR_INPUT	= ${BUILD_PLAT}/input_bl2_xip
+else
+BL2_HDR_INPUT	= ${BL2_INPUT_FILE}
+endif
+
 .PHONY: pbl
 pbl:	${BUILD_PLAT}/bl2.bin
 ifeq ($(SECURE_BOOT),yes)
@@ -30,8 +40,15 @@ pbl: ${BUILD_PLAT}/bl2.bin
 ifeq ($(RCW),"")
 	$(s)echo "Platform ${PLAT} requires rcw file. Please set RCW to point to the right RCW file for boot mode ${BOOT_MODE}"
 else
+ifeq ($(BL2_IN_XIP_MEM)-$(BOOT_MODE),1-flexspi_nor)
+	# Describe BL2 at its flash address: no Block Copy fills BL2_BASE
+	$(q)sed -e 's/^ENTRY_POINT=.*/ENTRY_POINT=${BL2_XIP_BASE}/' \
+		-e 's/^IMAGE_1={\([^,]*\),[^,]*,/IMAGE_1={\1,${BL2_XIP_BASE},/' \
+		${BL2_INPUT_FILE} > ${BL2_HDR_INPUT}
+endif
+
 	# Generate header for bl2.bin
-	$(q)$(CST_DIR)/create_hdr_isbc --in ${BUILD_PLAT}/bl2.bin --out ${BUILD_PLAT}/hdr_bl2 ${BL2_INPUT_FILE}
+	$(q)$(CST_DIR)/create_hdr_isbc --in ${BUILD_PLAT}/bl2.bin --out ${BUILD_PLAT}/hdr_bl2 ${BL2_HDR_INPUT}
 
 	# Compile create_pbl tool
 	$(q)${MAKE} CPPFLAGS="-DVERSION='\"${VERSION_STRING}\"'" --no-print-directory -C ${CREATE_PBL_TOOL_PATH};\
