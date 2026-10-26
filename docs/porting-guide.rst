@@ -3487,6 +3487,10 @@ immediately before the CPU was turned on. It indicates which power domains
 above the CPU might require initialization due to having previously been in
 low power states. The generic code expects the handler to succeed.
 
+``CNTFRQ_EL0`` is programmed before this handler is called when
+``HW_ASSISTED_COHERENCY`` or ``WARMBOOT_ENABLE_DCACHE_EARLY`` is enabled, and
+after it returns otherwise.
+
 plat_psci_ops.pwr_domain_on_finish_late() [optional]
 ...........................................................
 
@@ -3499,6 +3503,8 @@ overhead of explicit cache maintainace operations.
 
 The ``target_state`` has a similar meaning as described in the ``pwr_domain_on_finish()``
 operation. The generic code expects the handler to succeed.
+
+``CNTFRQ_EL0`` is programmed before this handler is called.
 
 plat_psci_ops.pwr_domain_suspend_finish()
 .........................................
