@@ -427,6 +427,10 @@ endif
 # Add the HW_CONFIG to FIP and specify the same to certtool
 $(eval $(call TOOL_ADD_PAYLOAD,${FVP_HW_CONFIG},--hw-config,${FVP_HW_CONFIG}))
 
+# Include an aligned hardware DT for the non-secure FWU images.
+$(eval $(call TOOL_ADD_PAYLOAD,${FVP_HW_CONFIG},--hw-config,${FVP_HW_CONFIG},FWU_))
+FWU_FIP_ARGS += --align 8
+
 ifeq (${TRANSFER_LIST}, 1)
 
 ifeq ($(RESET_TO_BL31), 1)
