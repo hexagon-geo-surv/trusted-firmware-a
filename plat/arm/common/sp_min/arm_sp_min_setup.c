@@ -8,6 +8,7 @@
 
 #include <platform_def.h>
 
+#include <arch_helpers.h>
 #include <bl32/sp_min/platform_sp_min.h>
 #include <common/bl_common.h>
 #include <common/debug.h>
@@ -192,6 +193,11 @@ void arm_sp_min_plat_runtime_setup(void)
 {
 	/* Initialize the runtime console */
 	arm_console_runtime_init();
+
+#if TRANSFER_LIST
+	/* Make the transfer list visible before BL33 enables its data cache. */
+	flush_dcache_range((uintptr_t)ns_tl, ns_tl->size);
+#endif
 
 #ifdef PLAT_RO_XLAT_TABLES
 	arm_xlat_make_tables_readonly();
