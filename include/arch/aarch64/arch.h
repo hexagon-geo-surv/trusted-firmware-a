@@ -1349,6 +1349,13 @@
  */
 #define ESR_ISS_EABORT_EA_BIT		U(9)
 
+/*
+ * FAR not Valid and PFAR Valid (FEAT_PFAR) bits in Instruction and Data Abort
+ * synchronous exception syndromes.
+ */
+#define ESR_FnV_BIT			BIT(10)
+#define ESR_PFV_BIT			BIT(14)
+
 #define EC_BITS(x)			(((x) >> ESR_EC_SHIFT) & ESR_EC_MASK)
 
 /* Reset bit inside the Reset management register for EL3 (RMR_EL3) */
