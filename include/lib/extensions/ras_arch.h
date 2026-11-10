@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited and Contributors. All rights reserved.
+ * Copyright (c) 2018-2026, Arm Limited and Contributors. All rights reserved.
  * Copyright (c) 2020, NVIDIA Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -158,7 +158,7 @@
 #define ERROR_STATUS_NUM_SERR	U(22)
 
 /* Implementation Defined Syndrome bit in ESR */
-#define SERROR_IDS_BIT		U(24)
+#define SERROR_IDS_BIT		BIT(24)
 
 /*
  * Asynchronous Error Type in exception syndrome. The field has same values in

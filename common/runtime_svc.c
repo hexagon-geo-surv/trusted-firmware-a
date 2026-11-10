@@ -109,7 +109,7 @@ void handler_lower_el_async_ea(cpu_context_t *ctx)
 		 * checking Uncontainable error type from the syndrome as the
 		 * format is unknown.
 		 */
-		if ((esr_el3 & SERROR_IDS_BIT) != 0) {
+		if ((esr_el3 & SERROR_IDS_BIT) == 0U) {
 			/* AET only valid when DFSC is 0x11. Route to platform fatal
 			 * error handler if it is an uncontainable error type */
 			if (EXTRACT(EABORT_DFSC, esr_el3) == DFSC_SERROR &&
