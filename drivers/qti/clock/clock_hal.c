@@ -8,17 +8,31 @@
 
 #include <errno.h>
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #include <drivers/delay_timer.h>
 #include <drivers/qti/clock/clock_descriptors.h>
 #include <drivers/qti/clock/clock_driver.h>
 #include <lib/mmio.h>
+#include <lib/utils_def.h>
 
 #define CLOCK_HAL_DELAY_US		1U
 #define CLOCK_HAL_PLL_LOCK_TIMEOUT_US	500U
 #define CLOCK_HAL_GDSC_TIMEOUT_US	500U
 #define CLOCK_HAL_BRANCH_TIMEOUT_US	100U
+
+/* Field layout of every GCC secure GDSC control (*_SGDSCR). */
+#define HAL_CLK_SGDSCR_SW_OVERRIDE	BIT_32(0)
+#define HAL_CLK_SGDSCR_RETAIN_FF_ENABLE	BIT_32(1)
+
+/* Field layout of the secure control of a GDSC outside GCC. */
+#define HAL_CLK_GDSC_CTL_SW_OVERRIDE	BIT_32(2)
+#define HAL_CLK_GDSC_CTL_RETAIN_FF_ENABLE	BIT_32(11)
+
+/* Field layout of a subsystem retention vote register. */
+#define HAL_CLK_RETENTION_VOTE		BIT_32(0)
+#define HAL_CLK_RETENTION_HW_CTL_OVERRIDE	BIT_32(1)
 
 void clock_hal_set_clock(struct clock_desc *clock, bool enable)
 {
@@ -222,4 +236,50 @@ int clock_hal_wait_for_power_domain_off(const struct clock_power_domain_desc *po
 	}
 
 	return 0;
+}
+
+/*
+ * GCC secure GDSC control: SW override off, so that the GDSC follows its
+ * votes, and retention on.
+ */
+void clock_hal_sgdscr_retain(uintptr_t sgdscr)
+{
+	mmio_clrbits_32(sgdscr, HAL_CLK_SGDSCR_SW_OVERRIDE);
+	mmio_setbits_32(sgdscr, HAL_CLK_SGDSCR_RETAIN_FF_ENABLE);
+}
+
+/*
+ * GCC secure GDSC control of a subsystem with an SMMU: SW override on and
+ * retention on, so that the SMMU keeps its state across power collapse.
+ */
+void clock_hal_sgdscr_override_retain(uintptr_t sgdscr)
+{
+	mmio_setbits_32(sgdscr, HAL_CLK_SGDSCR_SW_OVERRIDE);
+	mmio_setbits_32(sgdscr, HAL_CLK_SGDSCR_RETAIN_FF_ENABLE);
+}
+
+/*
+ * Secure GDSC control outside GCC: SW override off, so that TF-A's vote
+ * works, and retention on.
+ */
+void clock_hal_gdsc_retain(uintptr_t gdsc_ctl)
+{
+	mmio_clrbits_32(gdsc_ctl, HAL_CLK_GDSC_CTL_SW_OVERRIDE);
+	mmio_setbits_32(gdsc_ctl, HAL_CLK_GDSC_CTL_RETAIN_FF_ENABLE);
+}
+
+/*
+ * Secure retention votes of the domains of a subsystem, which otherwise lose
+ * their state at the subsystem's first power collapse.
+ */
+void clock_hal_retention_votes(const uintptr_t *votes, size_t num)
+{
+	size_t i;
+
+	for (i = 0U; i < num; i++) {
+		mmio_clrbits_32(votes[i], HAL_CLK_RETENTION_HW_CTL_OVERRIDE);
+	}
+	for (i = 0U; i < num; i++) {
+		mmio_setbits_32(votes[i], HAL_CLK_RETENTION_VOTE);
+	}
 }

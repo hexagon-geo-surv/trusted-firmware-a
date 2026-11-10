@@ -19,16 +19,13 @@ BL31_SOURCES += \
 	$(CLOCK_DRV_PATH)/$(CHIPSET)/clock_init.c		\
 	$(CLOCK_DRV_PATH)/$(CHIPSET)/clock_cfg.c
 
-# Sequences shared by the hoya SoCs. hoya_clock_gpu.c and hoya_clock_lpass.c
-# are built against the chipset's clock_hwio.h; hoya_clock.c takes every
-# register from its caller.
+# Sequences shared by the hoya SoCs, built against the chipset's clock_hwio.h.
 ifneq ($(filter lemans monaco,$(CHIPSET)),)
 PLAT_INCLUDES += \
 	-I$(CLOCK_DRV_PATH)/hoya \
 	-I$(CLOCK_DRV_PATH)/$(CHIPSET)
 
 BL31_SOURCES += \
-	$(CLOCK_DRV_PATH)/hoya/hoya_clock.c			\
 	$(CLOCK_DRV_PATH)/hoya/hoya_clock_gpu.c			\
 	$(CLOCK_DRV_PATH)/hoya/hoya_clock_lpass.c
 endif
