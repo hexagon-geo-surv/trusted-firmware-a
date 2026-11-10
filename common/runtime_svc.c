@@ -61,6 +61,23 @@ static bool get_handler_for_smc_fid(uint32_t smc_fid, rt_svc_handle_t *handler)
 #include <lib/extensions/ras_arch.h>
 
 #if FFH_SUPPORT
+/*
+ * Check whether a synchronous External abort reports an Uncontainable error.
+ *
+ * For Instruction Aborts, ESR_EL3.SET is either valid or RES0. For Data
+ * Aborts, it is only valid when the DFSC is 0b010000, as bits [12:11] can hold
+ * other fields otherwise.
+ */
+static bool is_uncontainable_sync_ea(u_register_t esr_el3)
+{
+	if ((EXTRACT(ESR_EC, esr_el3) == EC_DABORT_LOWER_EL) &&
+	    (EXTRACT(EABORT_DFSC, esr_el3) != SYNC_EA_NON_TTW_FSC)) {
+		return false;
+	}
+
+	return EXTRACT(EABORT_SET, esr_el3) == ERROR_STATUS_SET_UC;
+}
+
 static void ea_proceed(uint32_t ea_reason, u_register_t esr_el3, u_register_t scr_el3, cpu_context_t *ctx)
 {
 	/*
@@ -325,8 +342,7 @@ void handler_sync_exception(cpu_context_t *ctx)
 		 * platform fatal error handler rather than the generic EA one.
 		 */
 		if (is_feat_ras_supported() &&
-		    (EXTRACT(EABORT_DFSC, esr_el3) == SYNC_EA_FSC &&
-		     EXTRACT(EABORT_SET, esr_el3) == ERROR_STATUS_SET_UC)) {
+		    is_uncontainable_sync_ea(esr_el3)) {
 			return plat_handle_uncontainable_ea();
 		}
 		/* Setup exception class and syndrome arguments for platform handler */

@@ -184,8 +184,8 @@
 /* DFSC code for SErrors */
 #define DFSC_SERROR		0x11
 
-/* I/DFSC code for synchronous external abort */
-#define SYNC_EA_FSC		0x10
+/* I/DFSC code for synchronous external abort, not on translation table walk */
+#define SYNC_EA_NON_TTW_FSC	0x10
 
 #ifndef __ASSEMBLER__
 
