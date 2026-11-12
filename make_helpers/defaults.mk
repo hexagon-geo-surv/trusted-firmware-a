@@ -797,6 +797,9 @@ ENABLE_FEAT_MEC				?=	0
 #----
 # 9.3
 #----
+# Flag to enable management of SCR2_EL3 (FEAT_SCR2).
+ENABLE_FEAT_SCR2			?=	0
+
 # Flag to enable access to Arm v9.3 FEAT_D128 extension
 ENABLE_FEAT_D128			?=	0
 

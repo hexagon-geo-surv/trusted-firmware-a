@@ -388,6 +388,9 @@ ifeq (${ARCH},aarch32)
 	ifneq (${ENABLE_FEAT_HACDBS},0)
                 $(error "ENABLE_FEAT_HACDBS cannot be used with ARCH=aarch32")
 	endif
+	ifneq (${ENABLE_FEAT_SCR2},0)
+                $(error "ENABLE_FEAT_SCR2 cannot be used with ARCH=aarch32")
+	endif
 	ifneq (${ENABLE_FEAT_SRMASK},0)
                 $(error "ENABLE_FEAT_SRMASK cannot be used with ARCH=aarch32")
 	endif

@@ -493,6 +493,9 @@
 #define ID_AA64MMFR4_EL1_SRMASK_SHIFT		U(44)
 #define ID_AA64MMFR4_EL1_SRMASK_WIDTH		U(4)
 
+#define ID_AA64MMFR4_EL1_SCRX_SHIFT		U(56)
+#define ID_AA64MMFR4_EL1_SCRX_WIDTH		U(4)
+
 /* ID_AA64PFR1_EL1 definitions */
 
 #define ID_AA64PFR1_EL1_BT_SHIFT	U(0)
@@ -747,6 +750,11 @@
 #define SCR_NS_BIT		(UL(1) << 0)
 #define SCR_VALID_BIT_MASK	U(0x24000002F8F)
 #define SCR_RESET_VAL		SCR_RES1_BITS
+
+/* SCR2_EL3 definitions */
+#define SCR2_EL3			S3_6_C1_C2_2
+/* Initialise SCR2_EL3 with all feature controls disabled. */
+#define SCR2_RESET_VAL		ULL(0)
 
 /* MDCR_EL3 definitions */
 #define MDCR_EnPMS4_BIT		(ULL(1) << 55)

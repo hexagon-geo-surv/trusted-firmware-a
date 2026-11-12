@@ -421,6 +421,11 @@
 	gen(feat_trbe_exc, id_aa64dfr2_el1, ENABLE_FEAT_TRBE_EXC,		\
 	    ID_AA64DFR2_TRBE_EXC, 1U, 1U, FEAT_ENABLE_NS)
 
+/* === v9.7 features === */
+#define FEAT_SCR2(gen)								\
+	gen(feat_scr2, id_aa64mmfr4_el1, ENABLE_FEAT_SCR2,			\
+	    ID_AA64MMFR4_EL1_SCRX, 1U, 1U, FEAT_ENABLE_ALL_WORLDS)
+
 /* Auxiliary features. Don't relate to an architectural feature directly */
 #define FEAT_AMU_AUX(gen)							\
 	gen(feat_amu_aux, amcfgr_el0, ENABLE_AMU_AUXILIARY_COUNTERS,		\
@@ -498,6 +503,7 @@
 	FEAT_SME2(gen)								\
 	FEAT_GCIE(gen)								\
 	FEAT_MEC(gen)								\
+	FEAT_SCR2(gen)								\
 	FEAT_D128(gen)								\
 	FEAT_GCS(gen)								\
 	FEAT_RME_GDI(gen)							\
