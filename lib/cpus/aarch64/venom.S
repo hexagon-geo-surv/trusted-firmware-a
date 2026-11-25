@@ -42,8 +42,8 @@ func venom_core_pwr_dwn
 	 * It will be set on powerdown and cleared on wakeup
 	 * ---------------------------------------------------
 	 */
-	sysreg_bit_toggle VENOM_IMP_CPUPWRCTLR_EL1, \
-		VENOM_IMP_CPUPWRCTLR_EL1_CORE_PWRDN_EN_BIT
+	sysreg_bit_toggle VENOM_CPUPWRCTLR_EL1, \
+		VENOM_CPUPWRCTLR_EL1_CORE_PWRDN_EN_BIT
 	isb
 	signal_pabandon_handled
 	ret

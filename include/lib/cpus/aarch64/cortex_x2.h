@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2026, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -10,7 +10,7 @@
 #define CORTEX_X2_MIDR						U(0x410FD480)
 
 /* Cortex-X2 loop count for CVE-2022-23960 mitigation */
-#define CORTEX_X2_BHB_LOOP_COUNT       				U(32)
+#define CORTEX_X2_BHB_LOOP_COUNT				U(32)
 
 /*******************************************************************************
  * CPU Extended Control register specific definitions
@@ -22,7 +22,7 @@
 /*******************************************************************************
  * CPU Auxiliary Control register 3 specific definitions.
  ******************************************************************************/
-#define CORTEX_X2_CPUACTLR3_EL1				S3_0_C15_C1_2
+#define CORTEX_X2_CPUACTLR3_EL1					S3_0_C15_C1_2
 
 /*******************************************************************************
  * CPU Power Control register specific definitions
@@ -56,10 +56,10 @@
 /*******************************************************************************
  * CPU Implementation Specific Selected Instruction registers
  ******************************************************************************/
-#define CORTEX_X2_IMP_CPUPSELR_EL3				S3_6_C15_C8_0
-#define CORTEX_X2_IMP_CPUPCR_EL3				S3_6_C15_C8_1
-#define CORTEX_X2_IMP_CPUPOR_EL3				S3_6_C15_C8_2
-#define CORTEX_X2_IMP_CPUPMR_EL3				S3_6_C15_C8_3
+#define CORTEX_X2_CPUPSELR_EL3					S3_6_C15_C8_0
+#define CORTEX_X2_CPUPCR_EL3					S3_6_C15_C8_1
+#define CORTEX_X2_CPUPOR_EL3					S3_6_C15_C8_2
+#define CORTEX_X2_CPUPMR_EL3					S3_6_C15_C8_3
 
 #ifndef __ASSEMBLER__
 long check_erratum_cortex_x2_3701772(long cpu_rev);

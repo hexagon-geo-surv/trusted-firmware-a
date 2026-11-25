@@ -59,8 +59,8 @@ func veymont_core_pwr_dwn
 	 * It will be set on powerdown and cleared on wakeup
 	 * ---------------------------------------------------
 	 */
-	sysreg_bit_toggle VEYMONT_IMP_CPUPWRCTLR_EL1, \
-		VEYMONT_IMP_CPUPWRCTLR_EL1_CORE_PWRDN_EN_BIT
+	sysreg_bit_toggle VEYMONT_CPUPWRCTLR_EL1, \
+		VEYMONT_CPUPWRCTLR_EL1_CORE_PWRDN_EN_BIT
 	isb
 veymont_skip_pwr_dwn:
 	signal_pabandon_handled
