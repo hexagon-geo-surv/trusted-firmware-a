@@ -4,18 +4,18 @@
 #
 
 # host flash image packaging using locally supplied RSE resources.
-BASEV2_BL1_VERSION ?= 1.5.0
-BASEV2_BL1_SECURITY_COUNTER ?= 1
-BASEV2_MCUBOOT_SCRIPTS ?= contrib/mcuboot/scripts
+BASEV2_BL1_VERSION		?=	1.5.0
+BASEV2_BL1_SECURITY_COUNTER	?=	1
+BASEV2_MCUBOOT_SCRIPTS		?=	contrib/mcuboot/scripts
 # Set default 12 MiB capacity per FIP partition.
-BASEV2_FIP_SIZE ?= 12582912
+BASEV2_FIP_SIZE			?=	12582912
 
 # Default payload paths follow the RSE build output filenames.
 ifneq ($(strip ${BASEV2_RSE_BIN_DIR}),)
-BASEV2_RSE_BL2 ?= ${BASEV2_RSE_BIN_DIR}/bl2_signed.bin
-BASEV2_SCP_BL1 ?= ${BASEV2_RSE_BIN_DIR}/signed_scp-css.bin
-BASEV2_RSE_S ?= ${BASEV2_RSE_BIN_DIR}/tfm_s_encrypted.bin
-BASEV2_RSE_SIC_TABLES ?= ${BASEV2_RSE_BIN_DIR}/tfm_s_sic_tables_signed.bin
+BASEV2_RSE_BL2			?=	${BASEV2_RSE_BIN_DIR}/bl2_signed.bin
+BASEV2_SCP_BL1			?=	${BASEV2_RSE_BIN_DIR}/signed_scp-css.bin
+BASEV2_RSE_S			?=	${BASEV2_RSE_BIN_DIR}/tfm_s_encrypted.bin
+BASEV2_RSE_SIC_TABLES		?=	${BASEV2_RSE_BIN_DIR}/tfm_s_sic_tables_signed.bin
 endif
 
 .PHONY: basev2_flashimage
