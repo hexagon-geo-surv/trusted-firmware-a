@@ -10,6 +10,7 @@
 #include <arch_features.h>
 #include <arch_helpers.h>
 #include <bl31/sync_handle.h>
+#include <common/debug.h>
 #include <context.h>
 #include <lib/el3_runtime/context_mgmt.h>
 #include <lib/extensions/idte3.h>
@@ -317,6 +318,21 @@ static bool is_hcrx_el2_tmea_set(u_register_t scr_el3)
 }
 
 /*
+ * Return the effective value of HCR_EL2.TEA.
+ *
+ * NOTE: like is_tge_enabled(), this has a dependency on EL2Enabled() having
+ * succeeded. HCR_EL2 is not implemented on PEs without EL2, so it must not be
+ * read before that check. There is no test for such PEs.
+ *
+ * Based on shared.exceptions.aborts.EffectiveHCR_TEA.
+ */
+static bool is_tea_enabled(void)
+{
+	return is_feat_ras_supported() &&
+	       ((read_hcr_el2() & HCR_TEA_BIT) != 0U);
+}
+
+/*
  * Get target EL for a Synchronous External Abort. Based on
  * shared.exceptions.aborts.SyncExternalAbortTarget. Three branches of the
  * pseudocode are ignored:
@@ -328,17 +344,15 @@ static unsigned int target_el_sync_ea(el3_state_t *state)
 {
 	u_register_t spsr_el3 = read_ctx_reg(state, CTX_SPSR_EL3);
 	u_register_t scr_el3 = read_ctx_reg(state, CTX_SCR_EL3);
-	u_register_t hcr_el2 = read_hcr_el2();
 	uint8_t el = GET_EL(spsr_el3);
 	bool pstate_a = (EXTRACT(SPSR_DAIF, spsr_el3) & DAIF_ABT_BIT) != 0;
 
+	/* HCR_EL2 is only read once el2_enabled() has succeeded */
 	if (el2_enabled(scr_el3) && (el == MODE_EL1 || el == MODE_EL0) &&
-	   /* effective_tea */
-	   (is_feat_ras_supported() && ((hcr_el2 & HCR_TEA_BIT) != 0U)) &&
-	   ((el == 0) && is_tge_enabled())) {
+	    (is_tea_enabled() || ((el == MODE_EL0) && is_tge_enabled()))) {
 		return MODE_EL2;
 	} else if (is_hcrx_el2_tmea_set(scr_el3) && pstate_a && el == MODE_EL1) {
-			return MODE_EL2;
+		return MODE_EL2;
 	} else if (el == MODE_EL2) {
 		return MODE_EL2;
 	}
@@ -443,8 +457,17 @@ void inject_undef64(cpu_context_t *ctx)
 void inject_sync_ea64(el3_state_t *state, u_register_t esr_el3)
 {
 	u_register_t spsr_el3 = read_ctx_reg(state, CTX_SPSR_EL3);
+	u_register_t scr_el3 = read_ctx_reg(state, CTX_SCR_EL3);
 	u_register_t new_esr;
 	unsigned int to_el = 0;
+
+#if CTX_INCLUDE_AARCH32_REGS
+	/* SEA injection is not provided for lower ELs in AArch32 state */
+	if (GET_RW(spsr_el3) != MODE_RW_64) {
+		ERROR("SEA injection not supported for AArch32 lower EL\n");
+		panic();
+	}
+#endif /* CTX_INCLUDE_AARCH32_REGS */
 
 	to_el = target_el_sync_ea(state);
 
@@ -463,18 +486,24 @@ void inject_sync_ea64(el3_state_t *state, u_register_t esr_el3)
 		new_esr |= EC_ABORT_CUR_EL_BIT << ESR_EC_SHIFT;
 	}
 
-	/*
-	 * Sync EAs will architecturally clear FnV (FAR not Valid) and set PFV
-	 * (PFAR Valid) in the ESR. So write those registers.
-	 */
+	/* Lower ELs can only access PFAR_ELx when SCR_EL3.PFAREn is set */
+	if (!is_feat_pfar_supported() || ((scr_el3 & SCR_PFAREn_BIT) == 0U)) {
+		new_esr &= ~ESR_PFV_BIT;
+	}
+
+	/* Only propagate the fault addresses when they are valid */
 	if (to_el == MODE_EL2) {
-		write_far_el2(read_far_el3());
-		if (is_feat_pfar_supported()) {
+		if ((new_esr & ESR_FnV_BIT) == 0U) {
+			write_far_el2(read_far_el3());
+		}
+		if ((new_esr & ESR_PFV_BIT) != 0U) {
 			write_pfar_el2(read_mfar_el3());
 		}
 	} else {
-		write_far_el1(read_far_el3());
-		if (is_feat_pfar_supported()) {
+		if ((new_esr & ESR_FnV_BIT) == 0U) {
+			write_far_el1(read_far_el3());
+		}
+		if ((new_esr & ESR_PFV_BIT) != 0U) {
 			write_pfar_el1(read_mfar_el3());
 		}
 	}
