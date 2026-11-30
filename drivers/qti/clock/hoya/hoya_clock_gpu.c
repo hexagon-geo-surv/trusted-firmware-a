@@ -157,8 +157,8 @@ int hoya_clock_gpu_init(void)
 	 * Keep the GDSC votes working and retain the GPU CX state, which holds
 	 * the GPU SMMU registers, across CX collapse.
 	 */
-	hoya_clock_gdsc_retain(GPUCC_GPU_CC_TZ_GDSC_CTRL_GPU_CX);
-	hoya_clock_gdsc_retain(GPUCC_GPU_CC_TZ_GDSC_CTRL_GPU_GX);
+	clock_hal_gdsc_retain(GPUCC_GPU_CC_TZ_GDSC_CTRL_GPU_CX);
+	clock_hal_gdsc_retain(GPUCC_GPU_CC_TZ_GDSC_CTRL_GPU_GX);
 
 	/*
 	 * SWA for GPU BIMC error / stage-2 faults: MMU TLB corruption due to

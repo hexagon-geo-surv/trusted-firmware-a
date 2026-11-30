@@ -10,6 +10,7 @@
 #define QTI_CLOCK_DRIVER_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #include <drivers/qti/clock/clock.h>
@@ -45,5 +46,14 @@ void clock_hal_enable_power_domain(struct clock_power_domain_desc *power_domain)
 void clock_hal_disable_power_domain(struct clock_power_domain_desc *power_domain);
 int clock_hal_wait_for_power_domain_on(const struct clock_power_domain_desc *power_domain);
 int clock_hal_wait_for_power_domain_off(const struct clock_power_domain_desc *power_domain);
+
+/*
+ * Secure GDSC and retention controls. The caller passes the register, so a
+ * chipset calls them only for the blocks it has.
+ */
+void clock_hal_sgdscr_retain(uintptr_t sgdscr);
+void clock_hal_sgdscr_override_retain(uintptr_t sgdscr);
+void clock_hal_gdsc_retain(uintptr_t gdsc_ctl);
+void clock_hal_retention_votes(const uintptr_t *votes, size_t num);
 
 #endif /* QTI_CLOCK_DRIVER_H */

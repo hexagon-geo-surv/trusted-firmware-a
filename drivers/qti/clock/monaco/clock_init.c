@@ -90,27 +90,27 @@ int clock_init_image(struct clock_drv_ctxt *drv_ctxt)
 		}
 	}
 	if (!chipinfo_is_part_disabled(CHIPINFO_PART_DISPLAY, 0U)) {
-		hoya_clock_gdsc_retain(MDSS_0_DISP_CC_TZ_MDSS_CORE_GDSC_SW_CTL);
+		clock_hal_gdsc_retain(MDSS_0_DISP_CC_TZ_MDSS_CORE_GDSC_SW_CTL);
 	}
 	if (!chipinfo_is_part_disabled(CHIPINFO_PART_CAMERA, 0U)) {
-		hoya_clock_gdsc_retain(GCC_CAM_CC_GDSCR);
+		clock_hal_gdsc_retain(GCC_CAM_CC_GDSCR);
 	}
 	if (!chipinfo_is_part_disabled(CHIPINFO_PART_AUDIO, 0U)) {
-		hoya_clock_tz_gdsc_init(GCC_APCS_TZ_LPASS_TBU_SGDSCR);
-		hoya_clock_retention_votes(monaco_lpass_votes,
-					   ARRAY_SIZE(monaco_lpass_votes));
+		clock_hal_sgdscr_override_retain(GCC_APCS_TZ_LPASS_TBU_SGDSCR);
+		clock_hal_retention_votes(monaco_lpass_votes,
+					  ARRAY_SIZE(monaco_lpass_votes));
 	}
 	if (!chipinfo_is_part_disabled(CHIPINFO_PART_NSP, 0U)) {
-		hoya_clock_tz_gdsc_init(GCC_APCS_TZ_TURING_0_SGDSCR);
+		clock_hal_sgdscr_override_retain(GCC_APCS_TZ_TURING_0_SGDSCR);
 	}
 	if (!chipinfo_is_part_disabled(CHIPINFO_PART_PCIE, 0U)) {
-		hoya_clock_tz_gdsc_init(GCC_APCS_TZ_PCIE_0_SGDSCR);
+		clock_hal_sgdscr_override_retain(GCC_APCS_TZ_PCIE_0_SGDSCR);
 	}
 	if (!chipinfo_is_part_disabled(CHIPINFO_PART_PCIE, 1U)) {
-		hoya_clock_tz_gdsc_init(GCC_APCS_TZ_PCIE_1_SGDSCR);
+		clock_hal_sgdscr_override_retain(GCC_APCS_TZ_PCIE_1_SGDSCR);
 	}
 	for (i = 0U; i < ARRAY_SIZE(monaco_tz_gdscs); i++) {
-		hoya_clock_tz_gdsc_init(monaco_tz_gdscs[i]);
+		clock_hal_sgdscr_override_retain(monaco_tz_gdscs[i]);
 	}
 
 	/*
