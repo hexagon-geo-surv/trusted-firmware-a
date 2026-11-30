@@ -61,6 +61,13 @@ void bl1_platform_setup(void)
 		smmuv3_security_init(PLAT_FVP_SMMUV3_BASE);
 }
 
+void bl1_plat_set_ep_info(unsigned int image_id, entry_point_info_t *ep_info)
+{
+	if (image_id == NS_BL1U_IMAGE_ID) {
+		ep_info->args.arg0 = PLAT_ARM_FWU_FIP_BASE;
+	}
+}
+
 __dead2 void bl1_plat_fwu_done(void *client_cookie, void *reserved)
 {
 	uint32_t nv_flags = mmio_read_32(V2M_SYS_NVFLAGS_ADDR);

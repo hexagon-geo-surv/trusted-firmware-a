@@ -10,11 +10,14 @@ The additional fip images must be loaded with:
 ::
 
     --data cluster0.cpu0="<path_to>/ns_bl1u.bin"@0x0beb8000	[ns_bl1u_base_address]
-    --data cluster0.cpu0="<path_to>/fwu_fip.bin"@0x08400000	[ns_bl2u_base_address]
+    --data cluster0.cpu0="<path_to>/fwu_fip.bin"@0x08400000	[fwu_fip_base_address]
 
-The address ns_bl1u_base_address is the value of NS_BL1U_BASE.
-In the same way, the address ns_bl2u_base_address is the value of
-NS_BL2U_BASE.
+The address ns_bl1u_base_address is the value of ``NS_BL1U_BASE``.
+The address fwu_fip_base_address is the value of ``PLAT_ARM_FWU_FIP_BASE``.
+
+BL1 passes the recovery FIP address to NS-BL1U in ``x0`` on AArch64 or ``r0``
+on AArch32. The FWU FIP must be loaded at this address. This allows NS-BL1U to
+locate ``HW_CONFIG`` without a fixed flash address.
 
 Booting an EL3 payload
 ----------------------
