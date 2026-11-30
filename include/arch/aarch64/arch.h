@@ -2018,16 +2018,6 @@
 /* CLUSTERPMMDCR register definitions */
 #define CLUSTERPMMDCR_SPME	U(1)
 
-/*******************************************************************************
- * Definitions for CPU Power/Performance Management registers
- ******************************************************************************/
-
-#define CPUPPMCR_EL3			S3_6_C15_C2_0
-#define CPUPPMCR_EL3_MPMMPINCTL_BIT	BIT(0)
-
-#define CPUMPMMCR_EL3			S3_6_C15_C2_1
-#define CPUMPMMCR_EL3_MPMM_EN_BIT	BIT(0)
-
 /* alternative system register encoding for the "sb" speculation barrier */
 #define SYSREG_SB			S0_3_C3_C0_7
 

@@ -9,6 +9,7 @@
  */
 
 #include <arch.h>
+#include <arm_impdef_regs.h>
 #include <asm_macros.S>
 #include <c1_nano.h>
 #include <common/bl_common.h>

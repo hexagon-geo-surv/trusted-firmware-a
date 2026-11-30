@@ -808,7 +808,7 @@
 	/* if CPUPPMCR_EL3.MPMMPINCTL != 0, skip enabling MPMM */
 	ands	x0, x0, CPUPPMCR_EL3_MPMMPINCTL_BIT
 	b.ne	1f
-	sysreg_bit_set CPUPPMCR_EL3, CPUMPMMCR_EL3_MPMM_EN_BIT
+	sysreg_bit_set CPUMPMMCR_EL3, CPUMPMMCR_EL3_MPMM_EN_BIT
 	1:
 #endif
 .endm
