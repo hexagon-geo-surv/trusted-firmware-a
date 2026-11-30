@@ -145,8 +145,13 @@ $(eval $(call add_define,SOCFPGA_SECURE_VAB_AUTH))
 
 # Configs for UART0/1 Configuration
 SOCFPGA_UART_CONFIG  := 	0
-$(call assert_boolean,SOCFPGA_UART_CONFIG)
+$(eval $(call assert_boolean,SOCFPGA_UART_CONFIG))
 $(eval $(call add_define,SOCFPGA_UART_CONFIG))
+
+# Configs for QSPI Owner Release Configuration
+SOCFPGA_QSPI_RELEASE  := 	0
+$(eval $(call assert_boolean,SOCFPGA_QSPI_RELEASE))
+$(eval $(call add_define,SOCFPGA_QSPI_RELEASE))
 
 PROGRAMMABLE_RESET_ADDRESS	:= 0
 RESET_TO_BL2			:= 1
