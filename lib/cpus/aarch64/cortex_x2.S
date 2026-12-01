@@ -145,21 +145,21 @@ check_erratum_ls cortex_x2, ERRATUM(2017096), CPU_REV(2, 0)
 workaround_reset_start cortex_x2, ERRATUM(2081180), ERRATA_X2_2081180
 	/* Apply instruction patching sequence */
 	ldr	x0, =0x3
-	msr	CORTEX_X2_IMP_CPUPSELR_EL3, x0
+	msr	CORTEX_X2_CPUPSELR_EL3, x0
 	ldr	x0, =0xF3A08002
-	msr	CORTEX_X2_IMP_CPUPOR_EL3, x0
+	msr	CORTEX_X2_CPUPOR_EL3, x0
 	ldr	x0, =0xFFF0F7FE
-	msr	CORTEX_X2_IMP_CPUPMR_EL3, x0
+	msr	CORTEX_X2_CPUPMR_EL3, x0
 	ldr	x0, =0x10002001003FF
-	msr	CORTEX_X2_IMP_CPUPCR_EL3, x0
+	msr	CORTEX_X2_CPUPCR_EL3, x0
 	ldr	x0, =0x4
-	msr	CORTEX_X2_IMP_CPUPSELR_EL3, x0
+	msr	CORTEX_X2_CPUPSELR_EL3, x0
 	ldr	x0, =0xBF200000
-	msr	CORTEX_X2_IMP_CPUPOR_EL3, x0
+	msr	CORTEX_X2_CPUPOR_EL3, x0
 	ldr	x0, =0xFFEF0000
-	msr	CORTEX_X2_IMP_CPUPMR_EL3, x0
+	msr	CORTEX_X2_CPUPMR_EL3, x0
 	ldr	x0, =0x10002001003F3
-	msr	CORTEX_X2_IMP_CPUPCR_EL3, x0
+	msr	CORTEX_X2_CPUPCR_EL3, x0
 workaround_reset_end cortex_x2, ERRATUM(2081180)
 
 check_erratum_ls cortex_x2, ERRATUM(2081180), CPU_REV(2, 0)
@@ -189,13 +189,13 @@ workaround_reset_start cortex_x2, ERRATUM(2216384), ERRATA_X2_2216384
 
 	/* Apply instruction patching sequence */
 	ldr	x0, =0x5
-	msr	CORTEX_X2_IMP_CPUPSELR_EL3, x0
+	msr	CORTEX_X2_CPUPSELR_EL3, x0
 	ldr	x0, =0x10F600E000
-	msr	CORTEX_X2_IMP_CPUPOR_EL3, x0
+	msr	CORTEX_X2_CPUPOR_EL3, x0
 	ldr	x0, =0x10FF80E000
-	msr	CORTEX_X2_IMP_CPUPMR_EL3, x0
+	msr	CORTEX_X2_CPUPMR_EL3, x0
 	ldr	x0, =0x80000000003FF
-	msr	CORTEX_X2_IMP_CPUPCR_EL3, x0
+	msr	CORTEX_X2_CPUPCR_EL3, x0
 workaround_reset_end cortex_x2, ERRATUM(2216384)
 
 check_erratum_ls cortex_x2, ERRATUM(2216384), CPU_REV(2, 0)

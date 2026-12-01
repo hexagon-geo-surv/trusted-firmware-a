@@ -52,8 +52,8 @@ func rosillo_core_pwr_dwn
 	 * It will be set on powerdown and cleared on wakeup
 	 * ---------------------------------------------------
 	 */
-	sysreg_bit_toggle ROSILLO_IMP_CPUPWRCTLR_EL1, \
-		ROSILLO_IMP_CPUPWRCTLR_EL1_CORE_PWRDN_EN_BIT
+	sysreg_bit_toggle ROSILLO_CPUPWRCTLR_EL1, \
+		ROSILLO_CPUPWRCTLR_EL1_CORE_PWRDN_EN_BIT
 	isb
 rosillo_skip_pwr_dwn:
 	signal_pabandon_handled

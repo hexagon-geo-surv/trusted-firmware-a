@@ -80,13 +80,13 @@ check_erratum_ls cortex_a78c, ERRATUM(1951501), CPU_REV(0, 0)
 
 workaround_reset_start cortex_a78c, ERRATUM(2242638), ERRATA_A78C_2242638
 	ldr	x0, =0x5
-	msr	CORTEX_A78C_IMP_CPUPSELR_EL3, x0
+	msr	CORTEX_A78C_CPUPSELR_EL3, x0
 	ldr	x0, =0x10F600E000
-	msr	CORTEX_A78C_IMP_CPUPOR_EL3, x0
+	msr	CORTEX_A78C_CPUPOR_EL3, x0
 	ldr	x0, =0x10FF80E000
-	msr	CORTEX_A78C_IMP_CPUPMR_EL3, x0
+	msr	CORTEX_A78C_CPUPMR_EL3, x0
 	ldr	x0, =0x80000000003FF
-	msr	CORTEX_A78C_IMP_CPUPCR_EL3, x0
+	msr	CORTEX_A78C_CPUPCR_EL3, x0
 workaround_reset_end cortex_a78c, ERRATUM(2242638)
 
 check_erratum_range cortex_a78c, ERRATUM(2242638), CPU_REV(0, 1), CPU_REV(0, 2)
@@ -131,13 +131,13 @@ check_erratum_chosen cortex_a78c, ERRATUM(2478780), ERRATA_A78C_2478780
 
 workaround_reset_start cortex_a78c, ERRATUM(2683027), ERRATA_A78C_2683027
 	ldr	x0, =0x3
-	msr	CORTEX_A78C_IMP_CPUPSELR_EL3, x0
+	msr	CORTEX_A78C_CPUPSELR_EL3, x0
 	ldr	x0, =0xEE010F10
-	msr	CORTEX_A78C_IMP_CPUPOR_EL3, x0
+	msr	CORTEX_A78C_CPUPOR_EL3, x0
 	ldr	x0, =0xFF1F0FFE
-	msr	CORTEX_A78C_IMP_CPUPMR_EL3, x0
+	msr	CORTEX_A78C_CPUPMR_EL3, x0
 	ldr	x0, =0x100000004003FF
-	msr	CORTEX_A78C_IMP_CPUPCR_EL3, x0
+	msr	CORTEX_A78C_CPUPCR_EL3, x0
 workaround_reset_end cortex_a78c, ERRATUM(2683027)
 
 check_erratum_range cortex_a78c, ERRATUM(2683027), CPU_REV(0, 1), CPU_REV(0, 2)
