@@ -80,6 +80,9 @@ static void *sdei_cpu_on_init(const void *arg)
 	/* All PEs start with SDEI events masked */
 	(void) sdei_pe_mask();
 
+	/* A signal that the previous power-on missed is not for this one */
+	sdei_pe_clear_signal();
+
 	return NULL;
 }
 
@@ -496,6 +499,9 @@ static int64_t sdei_event_enable(int ev_num)
 	if (is_map_bound(map) && (!before && after))
 		plat_ic_enable_interrupt(map->intr);
 
+	if (ev_num == SDEI_EVENT_0)
+		sdei_pe_deliver_signal();
+
 	ret = 0;
 
 finish:
@@ -662,6 +668,9 @@ static int sdei_event_unregister(int ev_num)
 	}
 
 	clear_event_entries(se);
+
+	if (ev_num == SDEI_EVENT_0)
+		sdei_pe_clear_signal();
 
 	/*
 	 * If the handler is running at the time of unregister, return the
