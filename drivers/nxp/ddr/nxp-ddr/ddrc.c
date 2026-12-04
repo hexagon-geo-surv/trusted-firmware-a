@@ -181,29 +181,18 @@ static void set_wait_for_bits_clear(const void *ptr,
 #error Invalid setting for DDRC_NUM_CS
 #endif
 
-/*
- * If supported by the platform, writing to DDR controller takes two
- * passes to deassert DDR reset to comply with JEDEC specs for RDIMMs.
- */
-int ddrc_set_regs(const unsigned long clk,
-		  const struct ddr_cfg_regs *regs,
-		  const struct ccsr_ddr *ddr,
-		  int twopass)
+int ddrc_set_regs_start(const unsigned long clk,
+			const struct ddr_cfg_regs *regs,
+			const struct ccsr_ddr *ddr,
+			int twopass)
 {
-	unsigned int i, bus_width;
+	unsigned int i;
 	unsigned int temp_sdram_cfg;
-	unsigned int total_mem_per_ctrl, total_mem_per_ctrl_adj;
 	const int mod_bnds = regs->cs[0].config & CTLR_INTLV_MASK;
 	int timeout;
-	int ret = 0;
 #if defined(ERRATA_DDR_A009942) || defined(ERRATA_DDR_A010165)
 	unsigned long ddr_freq;
 	unsigned int tmp;
-#ifdef ERRATA_DDR_A009942
-	unsigned int check;
-	unsigned int cpo_min = U(0xff);
-	unsigned int cpo_max = 0U;
-#endif
 #endif
 
 	if (twopass == 2U) {
@@ -450,6 +439,25 @@ after_reset:
 	mb();
 	isb();
 
+	return 0;
+}
+
+int ddrc_set_regs_finish(const unsigned long clk,
+			 const struct ddr_cfg_regs *regs,
+			 const struct ccsr_ddr *ddr)
+{
+	unsigned int i, bus_width;
+	unsigned int total_mem_per_ctrl, total_mem_per_ctrl_adj;
+	const int mod_bnds = regs->cs[0].config & CTLR_INTLV_MASK;
+	int timeout;
+	int ret = 0;
+#ifdef ERRATA_DDR_A009942
+	unsigned int tmp;
+	unsigned int check;
+	unsigned int cpo_min = U(0xff);
+	unsigned int cpo_max = 0U;
+#endif
+
 	total_mem_per_ctrl = 0;
 	for (i = 0; i < DDRC_NUM_CS; i++) {
 		if ((regs->cs[i].config & 0x80000000) == 0) {
@@ -590,4 +598,23 @@ after_reset:
 	dump_ddrc((void *)ddr);
 
 	return ret;
+}
+
+/*
+ * If supported by the platform, writing to DDR controller takes two
+ * passes to deassert DDR reset to comply with JEDEC specs for RDIMMs.
+ */
+int ddrc_set_regs(const unsigned long clk,
+		  const struct ddr_cfg_regs *regs,
+		  const struct ccsr_ddr *ddr,
+		  int twopass)
+{
+	int ret;
+
+	ret = ddrc_set_regs_start(clk, regs, ddr, twopass);
+	if ((ret != 0) || (twopass == 1)) {
+		return ret;
+	}
+
+	return ddrc_set_regs_finish(clk, regs, ddr);
 }
