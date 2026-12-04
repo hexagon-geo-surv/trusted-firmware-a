@@ -90,12 +90,8 @@ the year should the releases be made.
 
 1. For how long should an LTS release be supported?
 
-The Linux kernel maintainers supports an LTS branch for 2 years. Since firmware
-tends to have less churn and longer lifetime than a HLOS, TF-A is trying to
-support at-least 7 years for its LTS. Initially it was intended to support
-5 years but there has been no objections to extend LTS support to 7 years.
-There are many challenges that may influence the 7 year support from CI
-infrastructure to availability of maintainers.
+TF-A LTS releases are supported for 7 years. The support period was extended
+from the original 5 years.
 
 2. How frequently should LTS releases be made?
 
@@ -116,8 +112,7 @@ taking into account the test-and-debug phase before LTS is cut (see below) --
 before Android release.
 
 To summarize, there will be one LTS release per year. It will be supported for
-5 years and we can discuss extending it to 7 years later on. The LTS release
-will be based on the November release of TF-A.
+7 years and will be based on the November release of TF-A.
 
 **Testing Criteria**
 
@@ -128,10 +123,6 @@ getting approved.
 #. CI/CD static analysis scans
 #. Coverity scans
 #. Platform tests
-
-Platforms that are not maintained upstream will undergo testing downstream in a
-pre-defined window. The platform maintainer will complete the testing and provide
-a verified score on the patch once testing is completed.
 
 ** A note about test coverage from TF.org **
 
@@ -401,8 +392,9 @@ questions. They have been discussed on the mailing list too.
      described in the section “Long term release plan” above because
      that will help accurately track what changes have been deployed in-field.
 
-| Q. What if LTS support duration needs to be extended to longer than 5 years?
-| A. Still under discussion.
+| Q. What if LTS support duration needs to be extended beyond 7 years?
+| A. Any further extension would need to be discussed by the community, taking
+     into account CI infrastructure and the availability of maintainers.
 
 These are uncharted waters, and we will face some unseen problems. When they
 become real problems, then we will have concrete data and be better able to
