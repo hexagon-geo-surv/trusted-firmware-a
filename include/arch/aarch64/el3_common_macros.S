@@ -92,6 +92,16 @@ feat_sctlr2_not_supported\@:
 1:
 	msr	scr_el3, x0
 
+#if ENABLE_FEAT_SCR2
+#if ENABLE_FEAT_SCR2 > 1
+	is_feat_scr2_present_asm x1
+	beq	feat_scr2_not_supported\@
+#endif
+	mov	x1, #SCR2_RESET_VAL
+	msr	SCR2_EL3, x1
+feat_scr2_not_supported\@:
+#endif
+
 	/* ---------------------------------------------------------------------
 	 * Initialise MDCR_EL3, setting all fields rather than relying on hw.
 	 * Some fields are architecturally UNKNOWN on reset.

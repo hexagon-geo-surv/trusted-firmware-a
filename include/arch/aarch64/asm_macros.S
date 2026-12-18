@@ -388,6 +388,11 @@
 	1:
 	.endm
 
+	.macro is_feat_scr2_present_asm reg:req
+	mrs	\reg, ID_AA64MMFR4_EL1
+	ands	\reg, \reg, #MASK(ID_AA64MMFR4_EL1_SCRX)
+	.endm
+
 	.macro is_feat_sctlr2_present_asm reg:req
 	mrs	\reg, ID_AA64MMFR3_EL1
 	ands	\reg, \reg, #MASK(ID_AA64MMFR3_EL1_SCTLR2)

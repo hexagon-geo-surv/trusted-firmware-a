@@ -1267,6 +1267,9 @@ flags support :ref:`enable_feat_mechanism` and take numeric values from 0 to 2.
    Its an optional architectural feature and is available from v8.8 and upwards.
    Default value is ``0``.
 
+-  ``ENABLE_FEAT_SCR2``: Enables support for FEAT_SCR2 in AArch64.
+   Default value is ``0``.
+
 -  ``ENABLE_FEAT_SCTLR2``: Enables support for FEAT_SCTLR2
    (Extension to SCTLR_ELx) at EL2 and below, setting the bit
    SCR_EL3.SCTLR2En in EL3 to allow access to SCTLR2_ELx registers and

@@ -153,6 +153,15 @@ armv9-6-a-feats         += ${armv9-5-a-feats}
 FEAT_LIST               := ${armv9-6-a-feats}
 endif
 
+# Enable the features which are mandatory from ARCH version 9.7 and upwards.
+ifneq ($(call version-at-least,$(ARM_ARCH_MAJOR),$(ARM_ARCH_MINOR),9,7),)
+# FEAT_FDIT is mandatory from Armv9.7 and requires FEAT_SCR2
+armv9-7-a-feats         := ENABLE_FEAT_SCR2
+# 9.6 Compliant
+armv9-7-a-feats         += ${armv9-6-a-feats}
+FEAT_LIST               := ${armv9-7-a-feats}
+endif
+
 # Force all FEAT_* in FEAT_LIST to FEAT_STATE_ALWAYS (1), overriding any
 # previous settings from platform makefiles.
 $(call set_ones, ${sort ${FEAT_LIST}})
