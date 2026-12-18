@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
@@ -49,13 +49,6 @@
 		load_address = <0xfec00000>;
 		vcpu_count = <1>;
 		mem_size = <0x200000>; /* 2MB TZC DRAM */
-	};
-	vm4 {
-		is_ffa_partition;
-		debug_name = "firmware-update";
-		load_address = <0xfde00000>;
-		vcpu_count = <1>;
-		mem_size = <0xe00000>; /* 14MB TZC DRAM */
 	};
 #endif
 };

@@ -112,6 +112,11 @@ TC_FPGA_FIP_IMG_IN_RAM := 0
 # Use simple panel instead of vencoder with DPU
 TC_DPU_USE_SIMPLE_PANEL := 0
 
+# Configrable Workload Image Size. 4GB is default
+TC_WORKLOAD_IMG_DEFAULT_SIZE := 0x100000000
+
+TC_WORKLOAD_IMG_SIZE := ${TC_WORKLOAD_IMG_DEFAULT_SIZE}
+
 $(call add_defines, \
 	TARGET_PLATFORM \
 	TARGET_FLAVOUR_$(call uppercase,${TARGET_FLAVOUR}) \
@@ -123,6 +128,7 @@ $(call add_defines, \
 	TC_FPGA_FS_IMG_IN_RAM \
 	TC_FPGA_FIP_IMG_IN_RAM \
 	TC_DPU_USE_SIMPLE_PANEL \
+	TC_WORKLOAD_IMG_SIZE \
 )
 
 CSS_LOAD_SCP_IMAGES	:=	1
